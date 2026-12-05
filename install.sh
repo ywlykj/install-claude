@@ -1,19 +1,5 @@
 #!/usr/bin/env bash
-# =============================================================================
-#  CLIProxyAPI + CPAMP (CPA Manager Plus) 一键安装脚本
-#  - 无 Docker，root 直接安装，systemd 托管，开机自启
-#  - 两个服务只监听本机，对外统一由 nginx 提供（80/443）
-#  - 输入域名：nginx + Let's Encrypt 证书（HTTPS）
-#  - 不输入域名：使用服务器公网 IP（HTTP）
-#  支持系统：Ubuntu / Debian（x86_64 / arm64）
-#
-#  用法：bash install-cpa.sh
-#  可选环境变量：
-#    DOMAIN=example.com   跳过交互，直接使用该域名（DOMAIN=ip 表示用 IP）
-#    GH_PROXY=https://xxx/  GitHub 下载加速前缀（国内服务器可用）
-# =============================================================================
 set -Eeuo pipefail
-
 # ---------------- 可调整参数（一般不需要改） ----------------
 CPA_REPO="router-for-me/CLIProxyAPI"
 CPAMP_REPO="cpamp-hq/cpamp"
